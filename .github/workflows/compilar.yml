@@ -1,0 +1,30 @@
+name: Compilar Tomiblade y Hely para PSP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    name: Crear archivo para PPSSPP
+    runs-on: ubuntu-latest
+
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Descargar el código del proyecto
+        uses: actions/checkout@v4
+
+      - name: Compilar el juego
+        run: make
+
+      - name: Guardar el archivo PSP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tomiblade-Hely-Neon-City-PSP
+          path: |
+            EBOOT.PBP
+            *.PBP
+          if-no-files-found: error
