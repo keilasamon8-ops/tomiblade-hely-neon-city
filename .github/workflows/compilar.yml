@@ -1,3 +1,4 @@
+
 name: Compilar Tomiblade y Hely para PSP
 
 on:
@@ -17,14 +18,21 @@ jobs:
       - name: Descargar el código del proyecto
         uses: actions/checkout@v4
 
+      - name: Comprobar archivos
+        run: |
+          pwd
+          ls -la
+          test -f Makefile
+
+        working-directory: ${{ github.workspace }}
+
       - name: Compilar el juego
         run: make
+        working-directory: ${{ github.workspace }}
 
       - name: Guardar el archivo PSP
         uses: actions/upload-artifact@v4
         with:
           name: Tomiblade-Hely-Neon-City-PSP
-          path: |
-            EBOOT.PBP
-            *.PBP
+          path: EBOOT.PBP
           if-no-files-found: error
